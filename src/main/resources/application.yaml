@@ -1,0 +1,78 @@
+spring:
+  web:
+    resources:
+      static-locations: classpath:/static/
+  application:
+    name: LearnSmoothRoad
+  datasource:
+    url: jdbc:mysql://112.124.40.32:3306/LearnSmoothRoad?useSSL=false&serverTimezone=UTC
+    username: root
+    password: zzx
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  devtools:
+    restart:
+      enabled: true
+      # ?????????????? src/main/java ??
+      additional-paths: src/main/java
+      # ????????????????????????
+      exclude: static/**,public/**,templates/**,log/**
+      # ?? Redis ??????????????
+      exclude-classes: org.springframework.data.redis.**
+  ai:
+    openai:
+      api-key: sk-058644562a714d92b48c41136ca54a74
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+    mcp:
+      client:
+        enabled: false
+        stdio:
+          servers-configuration: ./classpath:mcp-servers.json
+  mvc:
+    servlet:
+      path: /api
+  data:
+    redis:
+      host: 112.124.40.32
+      port: 6379
+      timeout: 5000ms
+      password: zxcvg123
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+        shutdown-timeout: 100ms
+
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
+
+# ??????
+file:
+  upload:
+    # ????????
+    base-path: C:/files/
+    # ????URL??
+    access-url: /files/
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  mapper-locations: classpath*:mapper/*.xml
+
+jwt:
+  secret: mouse-mouse
+  expirationMs: 86400000
+
+logging:
+  level:
+    root: info
+    com.example.goodlearnai: debug
